@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الرئيسية - AI Strategy Builder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --primary:#4a90e2;
+    --secondary:#ff6f61;
+    --bg:#f7f9fc;
+    --white:#fff;
+    --gray:#666;
+    --shadow:0 4px 12px rgba(0,0,0,.1);
+    --radius:12px;
+}
+
+body{
+    margin:0;
+    font-family:'Cairo',sans-serif;
+    background:var(--bg);
+    color:#333;
+}
+
+/* HEADER */
+.page-header{
+    text-align:center;
+    padding:60px 20px 40px;
+}
+
+.page-header h1{
+    font-size:3em;
+    color:var(--primary);
+    margin-bottom:30px;
+}
+
+.page-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.page-card{
+    background:var(--white);
+    padding:18px 25px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    text-decoration:none;
+    color:var(--primary);
+    font-size:1.1em;
+    transition:.3s;
+}
+
+.page-card i{
+    margin-left:8px;
+}
+
+.page-card:hover,
+.page-card.active{
+    background:var(--primary);
+    color:white;
+    transform:translateY(-5px);
+}
+
+/* CONTENT */
+.section{
+    padding:80px 20px;
+}
+
+.box{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:50px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    text-align:center;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:30px;
+    color:var(--gray);
+}
+</style>
+</head>
+
+<body>
+
+<header class="page-header">
+    <h1>AI Strategy Builder</h1>
+    <div class="page-links">
+        <a class="page-card active" href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+        <a class="page-card" href="builder.html"><i class="fas fa-wand-magic-sparkles"></i> منشئ الاستراتيجيات</a>
+        <a class="page-card" href="about.html"><i class="fas fa-info-circle"></i> عنا</a>
+        <a class="page-card" href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a>
+        <a class="page-card" href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+    </div>
+</header>
+
+<section class="section">
+    <div class="box">
+        <h2>مرحباً بك في AI Strategy Builder 👋</h2>
+        <p style="font-size:1.2em; margin-bottom:30px; color:#555;">
+            منصة ذكية تساعد المعلمين على تصميم استراتيجيات تعليمية حديثة بسهولة وسرعة
+        </p>
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:20px; margin-top:40px;">
+            <div style="background:#f0f7ff; padding:25px; border-radius:12px; border-right:4px solid var(--primary);">
+                <i class="fas fa-wand-magic-sparkles" style="font-size:2.5em; color:var(--primary); margin-bottom:15px;"></i>
+                <h3 style="color:var(--primary); margin-bottom:10px;">منشئ الاستراتيجيات</h3>
+                <p style="color:#666; line-height:1.6;">استخدم الذكاء الاصطناعي لتوليد استراتيجيات تعليمية مخصصة بناءً على احتياجاتك</p>
+                <a href="builder.html" style="display:inline-block; margin-top:15px; color:var(--primary); text-decoration:none; font-weight:600;">
+                    ابدأ الآن <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+            
+            <div style="background:#fff5f0; padding:25px; border-radius:12px; border-right:4px solid var(--secondary);">
+                <i class="fas fa-lightbulb" style="font-size:2.5em; color:var(--secondary); margin-bottom:15px;"></i>
+                <h3 style="color:var(--secondary); margin-bottom:10px;">استراتيجيات ذكية</h3>
+                <p style="color:#666; line-height:1.6;">احصل على استراتيجيات متكاملة تأخذ في الاعتبار نوع الدرس والمرحلة وعدد الطلاب</p>
+            </div>
+            
+            <div style="background:#f0fff4; padding:25px; border-radius:12px; border-right:4px solid #4caf50;">
+                <i class="fas fa-chart-line" style="font-size:2.5em; color:#4caf50; margin-bottom:15px;"></i>
+                <h3 style="color:#4caf50; margin-bottom:10px;">تحسين مستمر</h3>
+                <p style="color:#666; line-height:1.6;">طور من طرقك التعليمية باستخدام تقنيات حديثة وأساليب مبتكرة</p>
+            </div>
+        </div>
+        
+        <div style="margin-top:50px; padding:30px; background:linear-gradient(135deg, var(--primary), var(--secondary)); border-radius:12px; color:white; text-align:center;">
+            <h3 style="margin-bottom:15px; font-size:1.5em;">جاهز لبدء رحلتك التعليمية؟</h3>
+            <p style="margin-bottom:25px; font-size:1.1em; opacity:0.9;">ابدأ الآن بإنشاء استراتيجيتك التعليمية الأولى</p>
+            <a href="builder.html" style="display:inline-block; background:white; color:var(--primary); padding:15px 40px; border-radius:8px; text-decoration:none; font-weight:600; font-size:1.1em; transition:.3s;">
+                ابدأ الآن <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    © 2024 AI Strategy Builder. Designed and Developed by Sara Sobhy
+</footer>
+
+</body>
+</html>

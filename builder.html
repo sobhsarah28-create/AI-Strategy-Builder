@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>منشئ الاستراتيجيات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+    --primary:#4a90e2;
+    --secondary:#ff6f61;
+    --bg:#f7f9fc;
+    --white:#fff;
+    --gray:#666;
+    --shadow:0 4px 12px rgba(0,0,0,.1);
+    --radius:12px;
+}
+
+body{
+    margin:0;
+    font-family:'Cairo',sans-serif;
+    background:var(--bg);
+    color:#333;
+}
+
+/* HEADER */
+.page-header{
+    text-align:center;
+    padding:60px 20px 40px;
+}
+
+.page-header h1{
+    font-size:3em;
+    color:var(--primary);
+    margin-bottom:30px;
+}
+
+.page-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.page-card{
+    background:var(--white);
+    padding:18px 25px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    text-decoration:none;
+    color:var(--primary);
+    font-size:1.1em;
+    transition:.3s;
+}
+
+.page-card i{
+    margin-left:8px;
+}
+
+.page-card:hover,
+.page-card.active{
+    background:var(--primary);
+    color:white;
+    transform:translateY(-5px);
+}
+
+/* CONTENT */
+.section{
+    padding:80px 20px;
+}
+
+.card{
+    max-width:900px;
+    margin:auto;
+    background:var(--white);
+    padding:40px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.card h2{
+    text-align:center;
+    color:var(--primary);
+}
+
+label{
+    display:block;
+    margin-top:20px;
+    font-weight:600;
+    text-align:right;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-family:'Cairo',sans-serif;
+}
+
+input:focus, textarea:focus{
+    outline:none;
+    border-color:var(--primary);
+}
+
+button{
+    margin-top:30px;
+    width:100%;
+    padding:15px;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:1.1em;
+    cursor:pointer;
+    font-family:'Cairo',sans-serif;
+    transition:.3s;
+}
+
+button:hover{
+    background:#357abd;
+    transform:translateY(-2px);
+}
+
+button:disabled{
+    background:#ccc;
+    cursor:not-allowed;
+    transform:none;
+}
+
+#result{
+    margin-top:40px;
+    white-space:pre-line;
+    line-height:1.8;
+    padding:20px;
+    background:#f5f5f5;
+    border-radius:8px;
+    border-right:4px solid var(--primary);
+    text-align:right;
+    font-family:'Cairo',sans-serif;
+    display:none;
+}
+
+#result.show{
+    display:block;
+}
+
+.loading{
+    text-align:center;
+    color:var(--primary);
+    font-size:1.2em;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:30px;
+    color:var(--gray);
+}
+</style>
+</head>
+
+<body>
+
+<header class="page-header">
+<h1>AI Strategy Builder</h1>
+<div class="page-links">
+    <a href="index.html" class="page-card"><i class="fas fa-home"></i> الرئيسية</a>
+    <a href="builder.html" class="page-card active"><i class="fas fa-wand-magic-sparkles"></i> منشئ الاستراتيجيات</a>
+    <a href="about.html" class="page-card"><i class="fas fa-info-circle"></i> عنا</a>
+    <a href="contact.html" class="page-card"><i class="fas fa-envelope"></i> اتصل بنا</a>
+    <a href="login.html" class="page-card"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+</div>
+</header>
+
+<section class="section">
+<div class="card">
+
+<h2>توليد استراتيجية تعليمية بالذكاء الاصطناعي</h2>
+
+<form id="strategyForm">
+
+<label>نوع الدرس</label>
+<input name="lesson_type" required>
+
+<label>المرحلة التعليمية</label>
+<input name="stage" required>
+
+<label>عدد الطلاب</label>
+<input name="students_count" type="number" required>
+
+<label>مدة الحصة (بالدقائق)</label>
+<input name="time" type="number" required>
+
+<label>الأدوات المتاحة</label>
+<input name="tools" required>
+
+<label>الهدف التعليمي</label>
+<textarea name="objective" required></textarea>
+
+<button type="submit">توليد الاستراتيجية</button>
+
+</form>
+
+<pre id="result"></pre>
+
+</div>
+</section>
+
+<footer class="footer">
+Designed and Developed by Sara Sobhy
+</footer>
+
+<script>
+document.getElementById("strategyForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const resultDiv = document.getElementById("result");
+    const submitBtn = this.querySelector("button[type='submit']");
+    
+    resultDiv.className = "loading";
+    resultDiv.style.display = "block";
+    resultDiv.textContent = "جاري توليد الاستراتيجية... ⏳";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "جاري التوليد...";
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/generate-strategy", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        
+        if (result.strategy) {
+            resultDiv.className = "show";
+            resultDiv.textContent = result.strategy;
+        } else {
+            resultDiv.className = "show";
+            resultDiv.textContent = "حدث خطأ في توليد الاستراتيجية. يرجى المحاولة مرة أخرى.";
+        }
+    } catch (error) {
+        resultDiv.className = "show";
+        resultDiv.textContent = "حدث خطأ في الاتصال. يرجى التأكد من تشغيل السيرفر.";
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "توليد الاستراتيجية";
+    }
+});
+</script>
+
+</body>
+</html>
